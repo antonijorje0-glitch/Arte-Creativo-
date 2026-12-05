@@ -1,0 +1,136 @@
+{
+  "aboutLead": "Somos un taller de publicidad visual enfocado en resultados reales. Combinamos impresión digital de gran formato, carpintería publicitaria, iluminación LED e instalación directa en sitio para negocios, campañas institucionales y eventos.",
+  "services": [
+    {
+      "id": "gran-formato",
+      "icon": "billboard",
+      "title": "Impresión Gran Formato",
+      "description": "Gigantografías, vallas, pancartas y gráficas feriales en alta nitidez.",
+      "wide": false
+    },
+    {
+      "id": "vinilos",
+      "icon": "vinyl",
+      "title": "Vinilos y Adhesivos",
+      "description": "Rotulación de mobiliario, vehículos, contenedores y vidrieras.",
+      "wide": false
+    },
+    {
+      "id": "letreros",
+      "icon": "layers",
+      "title": "Letreros y Corpóreos",
+      "description": "Letreros con Neón LED, letras 3D y siluetas troqueladas a medida.",
+      "wide": false
+    },
+    {
+      "id": "toldos",
+      "icon": "awning",
+      "title": "Toldos y Pancartas",
+      "description": "Estructuras metálicas para fachadas comerciales con lona exterior.",
+      "wide": false
+    },
+    {
+      "id": "stands",
+      "icon": "stand",
+      "title": "Displays, Exhibidores POP y Stands",
+      "description": "Muebles exhibidores para supermercados, counters promocionales y stands completos con vitrinas e iluminación LED.",
+      "wide": true
+    }
+  ],
+  "materials": [
+    {
+      "swatchClass": "swatch-lona",
+      "swatchCode": "FRONTLIGHT · BACKLIGHT",
+      "title": "Lonas de Alta Resistencia",
+      "description": "Lona Frontlight 13oz, Backlight luminosa y lona reforzada para toldos, fachadas y pancartas.",
+      "tags": ["Sol y lluvia", "Tintas UV"]
+    },
+    {
+      "swatchClass": "swatch-vinilo",
+      "swatchCode": "ADHESIVO · MICROPERFORADO",
+      "title": "Vinilos e Impresión Adhesiva",
+      "description": "Vinilo brillante, mate, laminado protector y microperforado para superficies metálicas y vidrios.",
+      "tags": ["Alta fijación", "Laminado UV"]
+    },
+    {
+      "swatchClass": "swatch-led",
+      "swatchCode": "NEÓN FLEX · ACRÍLICO",
+      "title": "Acrílico, PVC y Neón LED",
+      "description": "Soportes rígidos troquelados, letras corpóreas e iluminación LED de bajo consumo para día y noche.",
+      "tags": ["Alto impacto", "Corte exacto"]
+    },
+    {
+      "swatchClass": "swatch-estructura",
+      "swatchCode": "MELAMINA · METAL · VIDRIO",
+      "title": "Estructuras POP y Stands",
+      "description": "Perfilería metálica, melamina, vitrinas de vidrio y tarimas iluminadas para displays y ferias.",
+      "tags": ["A medida", "Montaje final"]
+    }
+  ],
+  "processSteps": [
+    {
+      "num": "01",
+      "title": "Diseño y medidas",
+      "description": "Revisamos tu espacio, medidas y marca para garantizar proporción y nitidez."
+    },
+    {
+      "num": "02",
+      "title": "Impresión y armado",
+      "description": "Producimos gráficas en alta resolución y fabricamos estructuras en nuestro taller."
+    },
+    {
+      "num": "03",
+      "title": "Entrega e instalación",
+      "description": "Nuestro equipo realiza el montaje profesional directo en tu local, feria o punto de venta."
+    }
+  ],
+  "quoteMaterials": {
+    "toldo": {
+      "label": "Toldo / Lona Fachada",
+      "name": "Toldo / Lona Publicitaria de Fachada",
+      "short": "TOLDO / LONA FACHADA",
+      "use": "Fachadas comerciales, toldos y pancartas exteriores",
+      "gradient": "linear-gradient(135deg, rgba(227, 6, 19, 0.42), rgba(17, 18, 22, 0.92))"
+    },
+    "vinilo": {
+      "label": "Vinilo / Rotulación",
+      "name": "Vinilo Adhesivo / Rotulación",
+      "short": "VINILO Y ROTULACIÓN",
+      "use": "Mobiliario urbano, contenedores, vidrieras y vehículos",
+      "gradient": "linear-gradient(135deg, rgba(255, 34, 48, 0.34), rgba(40, 42, 52, 0.92))"
+    },
+    "letrero3d": {
+      "label": "Letrero / Neón LED",
+      "name": "Letrero Corpóreo / Neón LED / Siluetas",
+      "short": "LETRERO / NEÓN LED",
+      "use": "Escenarios, fachadas nocturnas y figuras troqueladas",
+      "gradient": "linear-gradient(135deg, rgba(227, 6, 19, 0.48), rgba(7, 7, 9, 0.95))"
+    },
+    "display": {
+      "label": "Display / Exhibidor POP",
+      "name": "Display / Exhibidor POP de Punto de Venta",
+      "short": "DISPLAY / EXHIBIDOR POP",
+      "use": "Supermercados, tiendas y muebles exhibidores en serie",
+      "gradient": "linear-gradient(135deg, rgba(185, 16, 28, 0.4), rgba(32, 34, 42, 0.92))"
+    },
+    "stand": {
+      "label": "Stand Ferial",
+      "name": "Stand Ferial Corporativo Completo",
+      "short": "STAND FERIAL INTEGRAL",
+      "use": "Ferias, congresos, vitrinas e iluminación LED perimetral",
+      "gradient": "linear-gradient(135deg, rgba(227, 6, 19, 0.32), rgba(255, 255, 255, 0.14))"
+    },
+    "personalizado": {
+      "label": "Personalizados",
+      "name": "Artículos Personalizados / Merchandising",
+      "short": "PERSONALIZADOS",
+      "use": "Producción por volumen para empresas e instituciones",
+      "gradient": "linear-gradient(135deg, rgba(158, 0, 10, 0.45), rgba(24, 26, 32, 0.92))"
+    }
+  },
+  "quotePresets": [
+    { "label": "Banner 2×1m", "w": 2, "h": 1 },
+    { "label": "Toldo 3.5×1.5m", "w": 3.5, "h": 1.5 },
+    { "label": "Stand 6×3m", "w": 6, "h": 3 }
+  ]
+}

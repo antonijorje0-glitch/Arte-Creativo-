@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador — Arte Creativo</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/webp" href="/assets/brand/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <!-- =========================================================
+       PANTALLA DE ACCESO CON CONTRASEÑA
+       ========================================================= -->
+  <section class="login-screen" id="login-screen" hidden>
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-logo">
+          <img src="/assets/brand/logo.webp" alt="Logo Arte Creativo" />
+        </div>
+        <div>
+          <h1><span>ARTE</span> CREATIVO</h1>
+          <p class="mono">PANEL PRIVADO DE ADMINISTRACIÓN</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <label for="login-password">Contraseña de administrador</label>
+        <div class="pw-wrap">
+          <input type="password" id="login-password" placeholder="Ingresa tu contraseña" required autocomplete="current-password" />
+          <button type="button" id="toggle-pw-btn" class="pw-toggle">Mostrar</button>
+        </div>
+        <p class="form-error" id="login-error" hidden></p>
+        <button type="submit" class="btn-red btn-block">Ingresar al Panel</button>
+      </form>
+
+      <a href="/" class="back-site-link">← Volver a la página pública</a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DASHBOARD PRINCIPAL DE ADMINISTRACIÓN
+       ========================================================= -->
+  <div class="admin-shell" id="admin-shell" hidden>
+    <header class="admin-topbar">
+      <div class="topbar-brand">
+        <img src="/assets/brand/logo.webp" alt="Logo" />
+        <div>
+          <strong><span>ARTE</span> CREATIVO</strong>
+          <small class="mono">ADMINISTRACIÓN WEB</small>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="/" target="_blank" rel="noopener" class="btn-outline">Ver Web Pública ↗</a>
+        <a href="/catalogo/" target="_blank" rel="noopener" class="btn-outline">Ver Catálogo PDF ↗</a>
+        <button type="button" id="logout-btn" class="btn-outline btn-danger-hover">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <div class="admin-container">
+      <nav class="admin-tabs" role="tablist">
+        <button type="button" class="tab-btn is-active" data-tab="quotes">
+          Cotizaciones <span class="badge-count" id="quotes-badge">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="portfolio">
+          Portafolio de Trabajos
+        </button>
+        <button type="button" class="tab-btn" data-tab="company">
+          Empresa, Google Maps y Chatbot IA
+        </button>
+        <button type="button" class="tab-btn" data-tab="security">
+          Contraseña
+        </button>
+      </nav>
+
+      <div id="toast" class="toast" hidden></div>
+
+      <!-- PESTAÑA 1: COTIZACIONES RECIBIDAS -->
+      <section class="tab-panel" id="panel-quotes">
+        <div class="panel-header">
+          <div>
+            <h2>Cotizaciones generadas en la página</h2>
+            <p>Aquí aparecen los presupuestos simulados por tus clientes junto con las fotos de fachadas o bocetos que adjunten desde su celular.</p>
+          </div>
+          <button type="button" id="refresh-quotes-btn" class="btn-outline">↻ Actualizar lista</button>
+        </div>
+
+        <div id="quotes-list" class="quotes-list"></div>
+      </section>
+
+      <!-- PESTAÑA 2: PORTAFOLIO DE TRABAJOS -->
+      <section class="tab-panel" id="panel-portfolio" hidden>
+        <div class="panel-header">
+          <div>
+            <h2 id="portfolio-form-heading">Agregar nuevo trabajo al portafolio</h2>
+            <p>La fotografía que selecciones se convierte automáticamente a formato <strong>WebP ligero</strong> para que cargue rápido en celulares.</p>
+          </div>
+          <button type="button" id="regen-pdf-btn" class="btn-outline">📄 Regenerar archivo PDF ahora</button>
+        </div>
+
+        <form id="portfolio-form" class="card-form">
+          <input type="hidden" id="pf-edit-id" value="" />
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pf-title">Título del proyecto *</label>
+              <input type="text" id="pf-title" required placeholder="Ej: Letrero Luminoso 3D — Farmacia Central" />
+            </div>
+
+            <div class="field">
+              <label for="pf-category">Categoría *</label>
+              <select id="pf-category" required>
+                <option value="stands">Displays y Stands</option>
+                <option value="letreros">Letreros y Corpóreos</option>
+                <option value="vinilos">Vinilos y Rotulación</option>
+                <option value="toldos">Toldos y Fachadas</option>
+                <option value="personalizados">Personalizados</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pf-meta">Subtítulo técnico corto</label>
+              <input type="text" id="pf-meta" placeholder="Ej: Acrílico + Neón LED · Zona Sur" />
+            </div>
+
+            <div class="field">
+              <label for="pf-quote-key">Vincular con opción del cotizador</label>
+              <select id="pf-quote-key">
+                <option value="toldo">Toldo / Lona Fachada</option>
+                <option value="vinilo">Vinilo / Rotulación</option>
+                <option value="letrero3d">Letrero / Neón LED</option>
+                <option value="display">Display / Exhibidor POP</option>
+                <option value="stand">Stand Ferial</option>
+                <option value="personalizado">Personalizados</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pf-description">Descripción detallada del trabajo realizado *</label>
+            <textarea id="pf-description" rows="3" required placeholder="Describe materiales, estructura, iluminación e instalación realizada..."></textarea>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="pf-spec-material">Ficha: Material</label>
+              <input type="text" id="pf-spec-material" placeholder="Ej: Lona Frontlight 13oz + Hierro" />
+            </div>
+            <div class="field">
+              <label for="pf-spec-scope">Ficha: Alcance / Tamaño</label>
+              <input type="text" id="pf-spec-scope" placeholder="Ej: Fachada 5×1.8m" />
+            </div>
+            <div class="field">
+              <label for="pf-spec-detail">Ficha: Detalle / Acabado</label>
+              <input type="text" id="pf-spec-detail" placeholder="Ej: Tintas UV + Montaje en altura" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pf-image">Fotografía del trabajo <span id="pf-image-req-hint">(obligatoria al crear)</span></label>
+            <input type="file" id="pf-image" accept="image/*" />
+            <div id="pf-preview-wrap" class="pf-preview-wrap" hidden>
+              <img id="pf-preview-img" src="" alt="Vista previa" />
+              <span id="pf-preview-info" class="mono">Lista en WebP</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-red" id="pf-submit-btn">Publicar trabajo en la web</button>
+            <button type="button" class="btn-outline" id="pf-cancel-edit-btn" hidden>Cancelar edición</button>
+          </div>
+        </form>
+
+        <h3 class="sub-heading">Trabajos publicados actualmente (<span id="pf-count">0</span>)</h3>
+        <div id="admin-portfolio-grid" class="admin-portfolio-grid"></div>
+      </section>
+
+      <!-- PESTAÑA 3: DATOS DE EMPRESA, GOOGLE MAPS, CLIENTES Y CHATBOT IA -->
+      <section class="tab-panel" id="panel-company" hidden>
+        <div class="panel-header">
+          <div>
+            <h2>Configuración de Empresa, Ubicación y Chatbot IA</h2>
+            <p>Actualiza tu dirección, el botón de Google Maps, tus redes sociales, la lista de clientes o conecta tu Chatbot de IA cuando esté listo.</p>
+          </div>
+        </div>
+
+        <form id="company-form" class="card-form">
+          <h3 class="form-section-title">1. Contacto y Horarios</h3>
+          <div class="form-grid-3">
+            <div class="field">
+              <label for="co-wa-num">Número WhatsApp (con código 591)</label>
+              <input type="text" id="co-wa-num" placeholder="59169736133" required />
+            </div>
+            <div class="field">
+              <label for="co-wa-disp">Cómo mostrar el teléfono</label>
+              <input type="text" id="co-wa-disp" placeholder="+591 69736133" required />
+            </div>
+            <div class="field">
+              <label for="co-schedule">Horario de atención</label>
+              <input type="text" id="co-schedule" placeholder="Lun a Sáb · 08:30 – 19:00" />
+            </div>
+          </div>
+
+          <h3 class="form-section-title">2. Ubicación, Google Maps y Cobertura</h3>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="co-address">Dirección o zona del taller</label>
+              <input type="text" id="co-address" placeholder="Ej: Av. Mariscal Santa Cruz #123, Zona Central — La Paz" />
+            </div>
+            <div class="field">
+              <label for="co-reference">Referencia para llegar</label>
+              <input type="text" id="co-reference" placeholder="Ej: A media cuadra de la Plaza del Estudiante" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="co-maps-url">Enlace del botón "Cómo llegar en Google Maps"</label>
+              <input type="url" id="co-maps-url" placeholder="https://maps.app.goo.gl/..." />
+            </div>
+            <div class="field">
+              <label for="co-embed-query">Coordenadas o dirección para el recuadro del mapa</label>
+              <input type="text" id="co-embed-query" placeholder="Ej: -16.5000,-68.1500 o Calle Murillo La Paz Bolivia" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="co-zones">Zonas de instalación directa (1 por línea)</label>
+              <textarea id="co-zones" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <label for="co-national">Texto de envíos nacionales</label>
+              <textarea id="co-national" rows="3"></textarea>
+            </div>
+          </div>
+
+          <h3 class="form-section-title">3. Redes Sociales Oficiales</h3>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="co-ig-url">Enlace de Instagram</label>
+              <input type="url" id="co-ig-url" placeholder="https://instagram.com/tu_usuario" />
+            </div>
+            <div class="field">
+              <label for="co-fb-url">Enlace de Facebook</label>
+              <input type="url" id="co-fb-url" placeholder="https://facebook.com/tu_pagina" />
+            </div>
+          </div>
+
+          <h3 class="form-section-title">4. Franja de Marcas e Instituciones (Formato: Marca | Rubro por línea)</h3>
+          <div class="field">
+            <textarea id="co-clients" rows="5" placeholder="PEPSI | Toldos y Fachadas&#10;JOHNNIE WALKER | Displays POP"></textarea>
+          </div>
+
+          <h3 class="form-section-title">5. Integración de tu Chatbot IA (Preguntas Frecuentes)</h3>
+          <div class="field">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="co-bot-enabled" />
+              <span>Activar Chatbot IA en la página pública</span>
+            </label>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="co-bot-script">URL del Script de tu Chatbot IA</label>
+              <input type="text" id="co-bot-script" placeholder="Ej: /js/mi-chatbot.js o https://..." />
+            </div>
+            <div class="field">
+              <label for="co-bot-webhook">Webhook / Endpoint API (opcional)</label>
+              <input type="text" id="co-bot-webhook" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-red">Guardar cambios de empresa</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PESTAÑA 4: CAMBIAR CONTRASEÑA -->
+      <section class="tab-panel" id="panel-security" hidden>
+        <div class="panel-header">
+          <div>
+            <h2>Seguridad del Panel Administrador</h2>
+            <p>Cambia tu contraseña de acceso cuando lo desees.</p>
+          </div>
+        </div>
+
+        <form id="password-form" class="card-form" style="max-width:520px;">
+          <div class="field">
+            <label for="sec-current">Contraseña actual</label>
+            <input type="password" id="sec-current" required />
+          </div>
+          <div class="field">
+            <label for="sec-new">Nueva contraseña (mínimo 6 caracteres)</label>
+            <input type="password" id="sec-new" minlength="6" required />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-red">Actualizar contraseña</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>

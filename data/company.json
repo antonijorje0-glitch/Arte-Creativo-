@@ -1,0 +1,92 @@
+{
+  "brandName": "Arte Creativo",
+  "brandTagline": "PUBLICIDAD VISUAL · BOLIVIA",
+  "slogan": "Impresión que impacta, marcas que destacan.",
+  "city": "La Paz — Bolivia",
+  "schedule": "Lun a Sáb · 08:30 – 19:00",
+  "whatsapp": {
+    "number": "59169736133",
+    "display": "+591 69736133",
+    "shortDisplay": "69736133",
+    "defaultMessage": "Hola Arte Creativo, me gustaría cotizar un trabajo publicitario."
+  },
+  "assets": {
+    "logo": "/assets/brand/logo.webp",
+    "logoFallback": "/assets/brand/logo.jpeg",
+    "cover": "/assets/brand/portada.webp",
+    "coverFallback": "/assets/brand/portada.jpeg",
+    "catalogPdf": "/assets/docs/Catalogo-Arte-Creativo.pdf"
+  },
+  "hero": {
+    "eyebrow": "ARTE CREATIVO · PUBLICIDAD VISUAL · LA PAZ, BOLIVIA",
+    "description": "En Arte Creativo diseñamos, fabricamos e instalamos soluciones integrales de gigantografía y publicidad visual: desde vinilos, toldos y letreros con Neón LED hasta exhibidores POP y stands corporativos completos para marcas e instituciones.",
+    "metrics": [
+      {
+        "value": "Impresión HD",
+        "label": "Colores vivos y duraderos"
+      },
+      {
+        "value": "Fabricación propia",
+        "label": "Displays, toldos y stands"
+      },
+      {
+        "value": "+591 69736133",
+        "label": "Atención directa por WhatsApp"
+      }
+    ]
+  },
+  "clients": [
+    { "name": "PEPSI", "sector": "Toldos y Fachadas" },
+    { "name": "JOHNNIE WALKER", "sector": "Displays POP Retail" },
+    { "name": "GAMLP · LA PAZ", "sector": "Imagen Institucional" },
+    { "name": "LA PAZ LIMPIA · SIREMU", "sector": "Rotulación Urbana" },
+    { "name": "HBDERM", "sector": "Stands Corporativos" },
+    { "name": "FILLMED LABORATOIRES", "sector": "Congresos y Eventos" },
+    { "name": "URIAGE", "sector": "Exhibidores Iluminados" },
+    { "name": "ASTORIA", "sector": "Muebles POP en Serie" },
+    { "name": "UMO · L&M", "sector": "Escenarios Neón LED" }
+  ],
+  "location": {
+    "address": "La Paz, Bolivia (Taller y atención previa coordinación)",
+    "reference": "Instalación directa en local, ferias, supermercados y puntos de venta",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=La+Paz+Bolivia",
+    "embedQuery": "La+Paz,Bolivia",
+    "localZones": [
+      "La Paz: Centro, Miraflores, Sopocachi y San Pedro",
+      "Zona Sur: Calacoto, Obrajes, Irpavi y Achumani",
+      "El Alto, Viacha y zonas industriales"
+    ],
+    "nationalShipping": "Realizamos envíos seguros a los 9 departamentos de Bolivia (Santa Cruz, Cochabamba, Oruro, Potosí, Chuquisaca, Tarija, Beni y Pando) con embalaje reforzado."
+  },
+  "chatbot": {
+    "enabled": false,
+    "embedScriptUrl": "",
+    "webhookUrl": ""
+  },
+  "socials": [
+    {
+      "id": "whatsapp",
+      "platform": "WhatsApp Directo",
+      "handle": "+591 69736133 · Bolivia",
+      "description": "Pídenos fotos de entregas recientes, envíanos tus medidas y cotiza directo con nuestro equipo.",
+      "cta": "Escribir por WhatsApp",
+      "url": "https://wa.me/59169736133?text=Hola%20Arte%20Creativo%2C%20quiero%20ver%20m%C3%A1s%20trabajos%20recientes%20y%20cotizar%20un%20proyecto."
+    },
+    {
+      "id": "instagram",
+      "platform": "Instagram",
+      "handle": "@artecreativo.bo",
+      "description": "Reels del taller, armado de stands, letreros Neón LED e instalaciones de cada semana.",
+      "cta": "Ver trabajos en Instagram",
+      "url": "https://instagram.com"
+    },
+    {
+      "id": "facebook",
+      "platform": "Facebook",
+      "handle": "Arte Creativo Publicidad Visual",
+      "description": "Álbumes completos de trabajos terminados, campañas institucionales y novedades del taller.",
+      "cta": "Visitar Facebook",
+      "url": "https://facebook.com"
+    }
+  ]
+}

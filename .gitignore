@@ -1,0 +1,16 @@
+# Dependencias y entorno
+node_modules/
+.env
+.env.*
+
+# Binarios locales pesados (solo túnel local Windows)
+scripts/tools/*.exe
+
+# Sesiones/credenciales generadas localmente y archivos temporales
+data/storage/admin-auth.json
+data/storage/uploads/*
+!data/storage/uploads/.gitkeep
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

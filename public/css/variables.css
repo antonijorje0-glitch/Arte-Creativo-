@@ -1,0 +1,49 @@
+/* ==========================================================================
+   VARIABLES DE DISEÑO (Colores de marca, fuentes, radios y sombras)
+   Edita este archivo si en el futuro deseas cambiar algún color o fuente.
+   ========================================================================== */
+
+:root {
+  /* Paleta oficial extraída del logo y portada de Arte Creativo */
+  --ink-950: #070709;
+  --ink-900: #111216;
+  --ink-800: #1b1d23;
+  --ink-700: #2b2e37;
+  --ink-500: #595e6b;
+  --ink-400: #8e94a3;
+
+  --paper-white: #ffffff;
+  --paper-alabaster: #f6f6f7;
+  --line-light: rgba(17, 18, 22, 0.09);
+  --line-dark: rgba(255, 255, 255, 0.1);
+
+  /* Rojo carmesí oficial de marca */
+  --brand-red: #e30613;
+  --brand-red-bright: #ff2230;
+  --brand-red-deep: #9e000a;
+  --brand-red-soft: rgba(227, 6, 19, 0.14);
+
+  --whatsapp: #25d366;
+  --whatsapp-dark: #1db954;
+
+  /* Tipografías */
+  --font-display: 'Syne', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  /* Medidas y bordes */
+  --container: 1200px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Sombras */
+  --shadow-card: 0 10px 30px -14px rgba(7, 7, 9, 0.14);
+  --shadow-card-hover: 0 22px 46px -16px rgba(7, 7, 9, 0.25);
+  --shadow-dark: 0 30px 70px -24px rgba(0, 0, 0, 0.75);
+  --shadow-red: 0 14px 34px -10px rgba(227, 6, 19, 0.55);
+
+  /* Curvas de animación */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

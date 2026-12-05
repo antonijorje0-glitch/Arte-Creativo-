@@ -1,0 +1,14 @@
+{
+  "name": "arte-creativo-web",
+  "version": "2.0.0",
+  "description": "Plataforma web modular de Arte Creativo — Publicidad Visual y Gigantografía (Bolivia)",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "public": "node scripts/publish-tunnel.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "private": true
+}

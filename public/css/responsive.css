@@ -1,0 +1,117 @@
+/* ==========================================================================
+   ADAPTABILIDAD RESPONSIVA (Tablets y Celulares)
+   ========================================================================== */
+
+@media (max-width: 1040px) {
+  .hero-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .materials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quote-studio {
+    grid-template-columns: 1fr;
+  }
+
+  .social-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lightbox-dialog {
+    grid-template-columns: 1fr;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
+  .lightbox-media-wrap {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-desktop,
+  .header-actions .btn {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero {
+    padding: 90px 0 54px;
+  }
+
+  .cover-showcase {
+    padding: 6px;
+    border-radius: 16px;
+  }
+
+  .cover-image-frame {
+    border-radius: 11px;
+  }
+
+  .section {
+    padding-block: 64px;
+  }
+
+  .portfolio-grid,
+  .services-compact,
+  .materials-grid,
+  .process-strip,
+  .dimension-inputs,
+  .summary-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .service-pill-wide {
+    grid-column: span 1;
+  }
+
+  .socials-banner {
+    padding: 28px 22px;
+  }
+
+  .quote-studio {
+    padding: 22px;
+  }
+
+  .metric-divider,
+  .whatsapp-fab-tooltip {
+    display: none;
+  }
+}
+
+
+@media (max-width: 1040px) {
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .location-map-frame,
+  .location-map-frame iframe {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 760px) {
+  .coverage-boxes {
+    grid-template-columns: 1fr;
+  }
+
+  .loc-actions .btn {
+    width: 100%;
+  }
+}

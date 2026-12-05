@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Corporativo — Arte Creativo Publicidad Visual</title>
+  <link rel="icon" type="image/webp" href="/assets/brand/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink-950: #070709;
+      --ink-900: #111216;
+      --ink-700: #2b2e37;
+      --ink-500: #555a68;
+      --red: #e30613;
+      --red-bright: #ff2230;
+      --red-deep: #9e000a;
+      --paper: #ffffff;
+      --paper-soft: #f6f6f8;
+      --line: rgba(17, 18, 22, 0.11);
+      --font-display: 'Syne', 'Segoe UI', sans-serif;
+      --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: #181a20;
+      color: var(--ink-900);
+      line-height: 1.45;
+    }
+
+    /* Barra flotante de acciones en pantalla (se oculta al imprimir/exportar PDF) */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      background: rgba(7, 7, 9, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(227, 6, 19, 0.35);
+      color: #fff;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .tb-btn-red {
+      background: linear-gradient(135deg, var(--red-bright), var(--red));
+      color: #fff;
+    }
+
+    .tb-btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    body.is-pdf-mode .screen-toolbar {
+      display: none !important;
+    }
+
+    /* Contenedor de hojas A4 */
+    .catalog-deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 16px 60px;
+    }
+
+    body.is-pdf-mode .catalog-deck {
+      gap: 0;
+      padding: 0;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      height: 297mm;
+      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    body.is-pdf-mode .sheet {
+      box-shadow: none;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .screen-toolbar { display: none !important; }
+      .catalog-deck { padding: 0; gap: 0; }
+      .sheet { box-shadow: none; }
+    }
+
+    /* =====================================================================
+       HOJA 1: PORTADA EJECUTIVA
+       ===================================================================== */
+    .sheet-cover {
+      background: radial-gradient(circle at 50% 18%, #260508 0%, #070709 62%);
+      color: #fff;
+      padding: 16mm 16mm 14mm;
+    }
+
+    .cover-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 5mm;
+    }
+
+    .cover-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cover-logo-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid var(--red-bright);
+      background: #000;
+    }
+
+    .cover-logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+    }
+
+    .cover-doc-code {
+      font-family: var(--font-mono);
+      font-size: 8.5pt;
+      letter-spacing: 0.12em;
+      color: #ff9ca2;
+      background: rgba(227, 6, 19, 0.15);
+      border: 1px solid rgba(227, 6, 19, 0.4);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .cover-hero-banner {
+      margin-top: 7mm;
+      padding: 6px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(227, 6, 19, 0.55), rgba(255, 255, 255, 0.12));
+    }
+
+    .cover-hero-banner img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .cover-main-copy {
+      margin-top: 8mm;
+    }
+
+    .cover-kicker {
+      font-family: var(--font-mono);
+      font-size: 8.5pt;
+      letter-spacing: 0.16em;
+      color: var(--red-bright);
+      text-transform: uppercase;
+      margin-bottom: 3mm;
+      display: block;
+    }
+
+    .cover-headline {
+      font-family: var(--font-display);
+      font-size: 27pt;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 4mm;
+    }
+
+    .cover-headline span {
+      color: var(--red-bright);
+    }
+
+    .cover-summary {
+      font-size: 10.5pt;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.55;
+      max-width: 165mm;
+    }
+
+    .cover-pillars {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3mm;
+      margin-top: 7mm;
+    }
+
+    .pillar-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 2.5px solid var(--red-bright);
+      border-radius: 8px;
+      padding: 3.5mm 3mm;
+    }
+
+    .pillar-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 8.5pt;
+      margin-bottom: 1.5mm;
+      color: #fff;
+    }
+
+    .pillar-box span {
+      font-size: 7.5pt;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.3;
+      display: block;
+    }
+
+    .cover-clients-box {
+      margin-top: 7mm;
+      padding: 4.5mm 5mm;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cover-clients-label {
+      font-family: var(--font-mono);
+      font-size: 7.5pt;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 3mm;
+      display: block;
+    }
+
+    .cover-clients-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cover-clients-tags span {
+      font-family: var(--font-display);
+      font-size: 8pt;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: rgba(227, 6, 19, 0.16);
+      border: 1px solid rgba(227, 6, 19, 0.35);
+      color: #fff;
+    }
+
+    .cover-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 5mm;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 9pt;
+    }
+
+    .cover-wa-badge {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 11pt;
+      color: #fff;
+      background: var(--red);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+       CABECERA Y PIE DE PÁGINAS INTERIORES
+       ===================================================================== */
+    .sheet-inner {
+      padding: 13mm 15mm 12mm;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 3.5mm;
+      border-bottom: 2px solid var(--ink-950);
+      margin-bottom: 6mm;
+    }
+
+    .page-head-brand {
+      font-family: var(--font-display);
+      font-size: 10pt;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .page-head-brand b {
+      color: var(--red);
+    }
+
+    .page-head-section {
+      font-family: var(--font-mono);
+      font-size: 7.5pt;
+      letter-spacing: 0.1em;
+      color: var(--ink-500);
+    }
+
+    .page-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 3mm;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 7.5pt;
+      color: var(--ink-500);
+    }
+
+    /* =====================================================================
+       HOJA 2: EMPRESA, SUSTRATOS Y COBERTURA
+       ===================================================================== */
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--ink-950);
+      margin-bottom: 2mm;
+    }
+
+    .sec-lead {
+      font-size: 9.5pt;
+      color: var(--ink-500);
+      margin-bottom: 5mm;
+      line-height: 1.5;
+    }
+
+    .srv-grid-pdf {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.5mm;
+      margin-bottom: 6mm;
+    }
+
+    .srv-box-pdf {
+      padding: 3.5mm 4mm;
+      border-radius: 8px;
+      background: var(--paper-soft);
+      border-left: 3px solid var(--red);
+    }
+
+    .srv-box-pdf.wide {
+      grid-column: span 2;
+    }
+
+    .srv-box-pdf h4 {
+      font-family: var(--font-display);
+      font-size: 9.5pt;
+      margin-bottom: 1mm;
+      color: var(--ink-950);
+    }
+
+    .srv-box-pdf p {
+      font-size: 8.5pt;
+      color: var(--ink-500);
+    }
+
+    .mat-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6mm;
+      font-size: 8.5pt;
+    }
+
+    .mat-table th {
+      text-align: left;
+      background: var(--ink-950);
+      color: #fff;
+      padding: 2.8mm 3.5mm;
+      font-family: var(--font-mono);
+      font-size: 7.2pt;
+      letter-spacing: 0.08em;
+    }
+
+    .mat-table td {
+      padding: 3mm 3.5mm;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .mat-table tr:nth-child(even) td {
+      background: var(--paper-soft);
+    }
+
+    .coverage-banner-pdf {
+      background: var(--ink-950);
+      color: #fff;
+      border-radius: 10px;
+      padding: 5mm;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5mm;
+      border: 1px solid rgba(227, 6, 19, 0.4);
+    }
+
+    .coverage-banner-pdf h4 {
+      font-family: var(--font-display);
+      font-size: 10pt;
+      color: var(--red-bright);
+      margin-bottom: 2mm;
+    }
+
+    .coverage-banner-pdf p,
+    .coverage-banner-pdf li {
+      font-size: 8.3pt;
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.45;
+    }
+
+    .coverage-banner-pdf ul {
+      padding-left: 4mm;
+    }
+
+    /* =====================================================================
+       HOJAS DE PORTAFOLIO (3 PROYECTOS DETALLADOS POR PÁGINA A4)
+       ===================================================================== */
+    .projects-stack-pdf {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5mm;
+      flex: 1;
+    }
+
+    .project-row-pdf {
+      display: grid;
+      grid-template-columns: 68mm 1fr;
+      gap: 4.5mm;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      height: 74mm;
+    }
+
+    .project-img-pdf {
+      width: 68mm;
+      height: 74mm;
+      background: #0b0b0e;
+      overflow: hidden;
+    }
+
+    .project-img-pdf img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-info-pdf {
+      padding: 4mm 4.5mm 4mm 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .proj-badge-pdf {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 6.8pt;
+      font-weight: 600;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1mm;
+    }
+
+    .proj-title-pdf {
+      font-family: var(--font-display);
+      font-size: 11.2pt;
+      font-weight: 800;
+      color: var(--ink-950);
+      line-height: 1.18;
+      margin-bottom: 2mm;
+    }
+
+    .proj-desc-pdf {
+      font-size: 8.4pt;
+      color: var(--ink-500);
+      line-height: 1.42;
+    }
+
+    .proj-specs-pdf {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5mm;
+      padding-top: 2.5mm;
+      border-top: 1px solid var(--line);
+    }
+
+    .proj-specs-pdf div {
+      font-size: 7.4pt;
+    }
+
+    .proj-specs-pdf span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 6.4pt;
+      color: var(--ink-500);
+      text-transform: uppercase;
+    }
+
+    .proj-specs-pdf strong {
+      color: var(--ink-950);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-toolbar">
+    <div class="toolbar-left">
+      <span>ARTE CREATIVO · Dossier y Catálogo Corporativo</span>
+    </div>
+    <div class="toolbar-actions">
+      <a href="/assets/docs/Catalogo-Arte-Creativo.pdf?download=1" class="tb-btn tb-btn-red">⬇ Descargar archivo PDF</a>
+      <button type="button" onclick="window.print()" class="tb-btn tb-btn-outline">🖨 Imprimir / Guardar como PDF</button>
+      <a href="/" class="tb-btn tb-btn-outline">← Volver a la página web</a>
+    </div>
+  </div>
+
+  <main class="catalog-deck" id="catalog-deck"></main>
+
+  <script src="/api/site-bundle.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('pdf') === '1') {
+        document.body.classList.add('is-pdf-mode');
+      }
+
+      function esc(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function chunkArray(arr, size) {
+        const out = [];
+        for (let i = 0; i < arr.length; i += size) {
+          out.push(arr.slice(i, i + size));
+        }
+        return out;
+      }
+
+      const data = window.__SITE_BUNDLE__;
+      const { company, portfolio, catalog } = data;
+      const deck = document.getElementById('catalog-deck');
+
+    const projectChunks = chunkArray(portfolio.items || [], 3);
+    const totalPages = 2 + projectChunks.length;
+
+    // HOJA 1: PORTADA
+    const coverHtml = `
+      <section class="sheet sheet-cover">
+        <div>
+          <div class="cover-top-bar">
+            <div class="cover-brand-row">
+              <div class="cover-logo-circle">
+                <img src="${esc(company.assets.logo)}" alt="Logo Arte Creativo" />
+              </div>
+              <div>
+                <div style="font-family:var(--font-display);font-weight:800;font-size:13pt;"><span style="color:var(--red-bright)">ARTE</span> CREATIVO</div>
+                <div style="font-family:var(--font-mono);font-size:7pt;letter-spacing:0.14em;color:rgba(255,255,255,0.65);">PUBLICIDAD VISUAL · BOLIVIA</div>
+              </div>
+            </div>
+            <span class="cover-doc-code">PORTAFOLIO CORPORATIVO · 2026</span>
+          </div>
+
+          <div class="cover-hero-banner">
+            <img src="${esc(company.assets.cover)}" alt="Portada Arte Creativo" />
+          </div>
+
+          <div class="cover-main-copy">
+            <span class="cover-kicker">DOSSIER DE SERVICIOS Y PROYECTOS EJECUTADOS</span>
+            <h1 class="cover-headline">Impresión que <span>impacta</span>,<br/>marcas que <span>destacan</span>.</h1>
+            <p class="cover-summary">${esc(company.hero.description)}</p>
+          </div>
+
+          <div class="cover-pillars">
+            <div class="pillar-box"><strong>Gran Formato</strong><span>Vallas, lonas y gigantografías HD</span></div>
+            <div class="pillar-box"><strong>Vinilos UV</strong><span>Mobiliario, flotas y vidrieras</span></div>
+            <div class="pillar-box"><strong>Neón y 3D</strong><span>Letreros LED y corpóreos</span></div>
+            <div class="pillar-box"><strong>Toldos</strong><span>Estructuras y fachadas</span></div>
+            <div class="pillar-box"><strong>Stands POP</strong><span>Exhibidores y ferias</span></div>
+          </div>
+
+          <div class="cover-clients-box">
+            <span class="cover-clients-label">EXPERIENCIA COMPROBADA CON MARCAS E INSTITUCIONES:</span>
+            <div class="cover-clients-tags">
+              ${(company.clients || []).map((c) => `<span>${esc(c.name)}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-footer">
+          <div>
+            <strong style="display:block;font-size:10pt;">${esc(company.city)}</strong>
+            <span style="color:rgba(255,255,255,0.68);font-size:8.5pt;">${esc(company.schedule)} · Envíos a los 9 departamentos</span>
+          </div>
+          <div class="cover-wa-badge">WhatsApp ${esc(company.whatsapp.display)}</div>
+        </div>
+      </section>
+    `;
+
+    // HOJA 2: SERVICIOS, MATERIALES Y COBERTURA
+    const page2Html = `
+      <section class="sheet sheet-inner">
+        <div>
+          <div class="page-head">
+            <span class="page-head-brand"><b>ARTE</b> CREATIVO · PUBLICIDAD VISUAL</span>
+            <span class="page-head-section">CAPACIDAD TÉCNICA Y MATERIALES</span>
+          </div>
+
+          <h2 class="sec-title">1. Líneas de Producción y Servicios</h2>
+          <p class="sec-lead">${esc(catalog.aboutLead)}</p>
+
+          <div class="srv-grid-pdf">
+            ${(catalog.services || [])
+              .map(
+                (s) => `
+              <div class="srv-box-pdf ${s.wide ? 'wide' : ''}">
+                <h4>${esc(s.title)}</h4>
+                <p>${esc(s.description)}</p>
+              </div>`
+              )
+              .join('')}
+          </div>
+
+          <h2 class="sec-title">2. Especificación de Materiales y Sustratos</h2>
+          <table class="mat-table">
+            <thead>
+              <tr>
+                <th style="width:28%">SUSTRATO / LÍNEA</th>
+                <th style="width:48%">DESCRIPCIÓN TÉCNICA</th>
+                <th style="width:24%">PROPIEDADES</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(catalog.materials || [])
+                .map(
+                  (m) => `
+                <tr>
+                  <td><strong>${esc(m.title)}</strong><br/><span style="font-family:var(--font-mono);font-size:7pt;color:var(--red);">${esc(m.swatchCode)}</span></td>
+                  <td>${esc(m.description)}</td>
+                  <td>${(m.tags || []).map(esc).join(' · ')}</td>
+                </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+
+          <div class="coverage-banner-pdf">
+            <div>
+              <h4>Instalación Directa en Sitio</h4>
+              <ul>
+                ${(company.location?.localZones || []).map((z) => `<li>${esc(z)}</li>`).join('')}
+              </ul>
+            </div>
+            <div>
+              <h4>Cobertura Nacional en Bolivia</h4>
+              <p>${esc(company.location?.nationalShipping || '')}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-foot">
+          <span>ARTE CREATIVO · WhatsApp ${esc(company.whatsapp.display)}</span>
+          <span>PÁGINA 2 DE ${totalPages}</span>
+        </div>
+      </section>
+    `;
+
+    // HOJAS 3+: PORTAFOLIO DETALLADO
+    const portfolioPagesHtml = projectChunks
+      .map(
+        (chunk, idx) => `
+      <section class="sheet sheet-inner">
+        <div style="display:flex;flex-direction:column;flex:1;">
+          <div class="page-head">
+            <span class="page-head-brand"><b>ARTE</b> CREATIVO · PORTAFOLIO REAL</span>
+            <span class="page-head-section">PROYECTOS EJECUTADOS (${idx + 1}/${projectChunks.length})</span>
+          </div>
+
+          <div class="projects-stack-pdf">
+            ${chunk
+              .map(
+                (item) => `
+              <article class="project-row-pdf">
+                <div class="project-img-pdf">
+                  <img src="${esc(item.image)}" alt="${esc(item.title)}" />
+                </div>
+                <div class="project-info-pdf">
+                  <div>
+                    <span class="proj-badge-pdf">${esc(item.badge)} · ${esc(item.meta)}</span>
+                    <h3 class="proj-title-pdf">${esc(item.title)}</h3>
+                    <p class="proj-desc-pdf">${esc(item.description)}</p>
+                  </div>
+                  <div class="proj-specs-pdf">
+                    <div>
+                      <span>Material</span>
+                      <strong>${esc(item.specs?.material || '')}</strong>
+                    </div>
+                    <div>
+                      <span>Alcance</span>
+                      <strong>${esc(item.specs?.scope || '')}</strong>
+                    </div>
+                    <div>
+                      <span>Acabado</span>
+                      <strong>${esc(item.specs?.detail || '')}</strong>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="page-foot">
+          <span>Cotizaciones directas: WhatsApp ${esc(company.whatsapp.display)} · ${esc(company.city)}</span>
+          <span>PÁGINA ${idx + 3} DE ${totalPages}</span>
+        </div>
+      </section>
+    `
+      )
+      .join('');
+
+    deck.innerHTML = coverHtml + page2Html + portfolioPagesHtml;
+    })();
+  </script>
+</body>
+</html>

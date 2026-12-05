@@ -1,0 +1,174 @@
+{
+  "categories": [
+    { "id": "all", "label": "Todos" },
+    { "id": "stands", "label": "Displays y Stands" },
+    { "id": "letreros", "label": "Letreros y Corpóreos" },
+    { "id": "vinilos", "label": "Vinilos y Rotulación" },
+    { "id": "toldos", "label": "Toldos y Fachadas" },
+    { "id": "personalizados", "label": "Personalizados" }
+  ],
+  "items": [
+    {
+      "id": "stand-hbderm",
+      "category": "stands",
+      "badge": "Displays y Stands",
+      "meta": "Stand Ferial Integral · LED + Vitrinas",
+      "title": "Stand Corporativo — HBDERM / Fillmed",
+      "description": "Montaje completo de stand para congreso con gráficas de gran formato, vitrinas de vidrio, nichos exhibidores para Uriage y Fillmed, pantalla central y tarima con iluminación LED perimetral.",
+      "image": "/assets/portfolio/trabajo-03-stand-hbderm.webp",
+      "imageFallback": "/assets/portfolio/trabajo-03-stand-hbderm.jpeg",
+      "alt": "Stand ferial corporativo integral para HBDERM, Uriage y Fillmed con vitrinas, pantalla central e iluminación LED en piso",
+      "imagePosition": "center",
+      "specs": {
+        "material": "Estructura modular + Gráfica HD + Tira LED",
+        "scope": "Stand corporativo completo",
+        "detail": "Vitrinas de vidrio, nichos e iluminación LED"
+      },
+      "quoteKey": "stand"
+    },
+    {
+      "id": "neon-umo-lm",
+      "category": "letreros",
+      "badge": "Letreros y Corpóreos",
+      "meta": "Neón Flex LED · Activación BTL",
+      "title": "Módulos y Escenario Neón LED — UMO / L&M",
+      "description": "Counter promocional con copete luminoso, tótem vertical bordeado en LED blanco y fondo escenográfico con letras y líneas geométricas en Neón LED rojo y azul.",
+      "image": "/assets/portfolio/trabajo-08-neon-umo-lm.webp",
+      "imageFallback": "/assets/portfolio/trabajo-08-neon-umo-lm.jpeg",
+      "alt": "Módulos promocionales de UMO con counter y tótem iluminado en LED junto a escenario con letrero neón rojo y barras LED de L&M",
+      "imagePosition": "pos-center",
+      "specs": {
+        "material": "Neón Flex LED + Tótem + Counter",
+        "scope": "Set de activación luminosa",
+        "detail": "Iluminación perimetral LED y neón rojo/azul"
+      },
+      "quoteKey": "letrero3d"
+    },
+    {
+      "id": "toldo-pepsi",
+      "category": "toldos",
+      "badge": "Toldos y Fachadas",
+      "meta": "Lona Exterior UV · Estructura Metálica",
+      "title": "Toldo y Letrero de Fachada — Pepsi",
+      "description": "Confección e instalación de letrero principal y toldo publicitario con estructura tubular metálica para agencia de bebidas, ofreciendo sombra y máxima visibilidad en calle.",
+      "image": "/assets/portfolio/trabajo-09-toldo-pepsi.webp",
+      "imageFallback": "/assets/portfolio/trabajo-09-toldo-pepsi.jpeg",
+      "alt": "Toldo comercial en estructura metálica y letrero superior de fachada de Pepsi para Agencia de Cerveza y Gaseosa",
+      "imagePosition": "pos-upper",
+      "specs": {
+        "material": "Lona Exterior Tensionada + Estructura Metálica",
+        "scope": "Fachada comercial + Toldo con faldón",
+        "detail": "Impresión UV exterior + Montaje tubular"
+      },
+      "quoteKey": "toldo"
+    },
+    {
+      "id": "display-johnnie-walker",
+      "category": "stands",
+      "badge": "Displays y Stands",
+      "meta": "Display POP · Retail / Supermercado",
+      "title": "Exhibidor de Punto de Venta — Johnnie Walker",
+      "description": "Mueble exhibidor fabricado a medida con cenefas de marca, silueta metálica central en forma de botella, 6 canastillas laterales y gráfica promocional de alta definición.",
+      "image": "/assets/portfolio/trabajo-04-display-johnnie-walker.webp",
+      "imageFallback": "/assets/portfolio/trabajo-04-display-johnnie-walker.jpeg",
+      "alt": "Exhibidor de punto de venta amarillo y negro de Johnnie Walker en supermercado con silueta de botella y canastillas metálicas",
+      "imagePosition": "pos-mid-low",
+      "specs": {
+        "material": "Mueble POP + Hierro + Vinilo HD",
+        "scope": "Exhibidor vertical de supermercado",
+        "detail": "Silueta metálica de botella y 6 canastillas"
+      },
+      "quoteKey": "display"
+    },
+    {
+      "id": "contenedor-isla-verde",
+      "category": "vinilos",
+      "badge": "Vinilos y Rotulación",
+      "meta": "Vinilo Exterior UV · La Paz / Siremu / LPL",
+      "title": "Rotulación Contenedor Móvil — Isla Verde",
+      "description": "Revestimiento integral en vinilo exterior sobre camión recolector con señalética por colores e íconos para envases, papel, metal y vidrio, calado con precisión en cada boca.",
+      "image": "/assets/portfolio/trabajo-05-contenedor-isla-verde.webp",
+      "imageFallback": "/assets/portfolio/trabajo-05-contenedor-isla-verde.jpeg",
+      "alt": "Contenedor móvil de reciclaje Isla Verde de La Paz Siremu LPL rotulado en vinilo con 5 categorías de residuos",
+      "imagePosition": "center",
+      "specs": {
+        "material": "Vinilo Adhesivo Exterior Gran Formato",
+        "scope": "Contenedor sobre camión (5 estaciones)",
+        "detail": "Laminado protector + Calado en compuertas"
+      },
+      "quoteKey": "vinilo"
+    },
+    {
+      "id": "siluetas-folklore",
+      "category": "letreros",
+      "badge": "Letreros y Corpóreos",
+      "meta": "Corte Silueteado · Escenografía Cultural",
+      "title": "Siluetas Corpóreas — Folklore y Escenario",
+      "description": "Trío de figuras troqueladas a escala real (Rey Moreno, DJ y Chola Paceña) impresas en alta definición sobre soporte rígido con estructuras metálicas autoportantes.",
+      "image": "/assets/portfolio/trabajo-06-siluetas-folklore.webp",
+      "imageFallback": "/assets/portfolio/trabajo-06-siluetas-folklore.jpeg",
+      "alt": "Tres siluetas publicitarias troqueladas a tamaño real con diseño de Rey Moreno, DJ y Chola Paceña sobre escenario iluminado",
+      "imagePosition": "center",
+      "specs": {
+        "material": "Sustrato Rígido Troquelado + Base Metálica",
+        "scope": "3 figuras a escala real",
+        "detail": "Corte silueteado + Impresión multicolor HD"
+      },
+      "quoteKey": "letrero3d"
+    },
+    {
+      "id": "papeleros-calacoto",
+      "category": "vinilos",
+      "badge": "Vinilos y Rotulación",
+      "meta": "Instalación en Sitio · Calacoto / LPL",
+      "title": "Rotulación Mobiliario Urbano — Calacoto",
+      "description": "Aplicación profesional de vinilo adhesivo impreso por nuestro equipo técnico sobre contenedores metálicos de Calacoto Revitalizado y LPL, con gráfica de la cebra paceña y acabados limpios.",
+      "image": "/assets/portfolio/trabajo-01-calacoto.webp",
+      "imageFallback": "/assets/portfolio/trabajo-01-calacoto.jpeg",
+      "alt": "Técnicos de Arte Creativo instalando vinilo adhesivo impreso de Calacoto Revitalizado y La Paz Limpia sobre papeleros urbanos",
+      "imagePosition": "pos-mid-low",
+      "specs": {
+        "material": "Vinilo Adhesivo Exterior Laminado",
+        "scope": "Módulos papeleros metálicos",
+        "detail": "Instalación directa por equipo técnico"
+      },
+      "quoteKey": "vinilo"
+    },
+    {
+      "id": "exhibidores-astoria",
+      "category": "stands",
+      "badge": "Displays y Stands",
+      "meta": "Producción en Serie · Displays POP",
+      "title": "Torres Exhibidoras en Serie — Astoria",
+      "description": "Fabricación en lote de 5 muebles exhibidores de 7 repisas con cabezal gráfico corporativo de Astoria y argollas superiores para fijación, embalados y listos para puntos de venta.",
+      "image": "/assets/portfolio/trabajo-07-exhibidores-astoria.webp",
+      "imageFallback": "/assets/portfolio/trabajo-07-exhibidores-astoria.jpeg",
+      "alt": "Cinco muebles exhibidores verticales blancos de 7 niveles con cabezal verde personalizado de Astoria embalados para entrega",
+      "imagePosition": "center",
+      "specs": {
+        "material": "Mueble Exhibidor Multipiso + Vinilo",
+        "scope": "Lote de 5 torres (7 niveles c/u)",
+        "detail": "Herrajes metálicos + Film protector"
+      },
+      "quoteKey": "display"
+    },
+    {
+      "id": "barbijos-lapaz",
+      "category": "personalizados",
+      "badge": "Personalizados",
+      "meta": "Merchandising · Estampado Full Color",
+      "title": "Barbijos Institucionales — La Paz",
+      "description": "Producción al por mayor de mascarillas negras estampadas a todo color con identidad oficial La Paz Ciudad en Movimiento y LPL, entregadas en empaque higiénico individual.",
+      "image": "/assets/portfolio/trabajo-02-barbijos-lapaz.webp",
+      "imageFallback": "/assets/portfolio/trabajo-02-barbijos-lapaz.jpeg",
+      "alt": "Lote de barbijos negros estampados a todo color con el logotipo La Paz Ciudad en Movimiento embolsados individualmente",
+      "imagePosition": "pos-center",
+      "specs": {
+        "material": "Estampado Full Color en Tela",
+        "scope": "Producción por volumen",
+        "detail": "Empaque individual sellado"
+      },
+      "quoteKey": "personalizado"
+    }
+  ]
+}
