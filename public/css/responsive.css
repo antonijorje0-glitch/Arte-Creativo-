@@ -114,4 +114,18 @@
   .loc-actions .btn {
     width: 100%;
   }
+
+  .client-logo-card {
+    width: 176px;
+    padding: 10px;
+  }
+
+  .client-logo-stage {
+    height: 78px;
+    padding: 8px 12px;
+  }
+
+  .clients-marquee-track {
+    animation-duration: 28s;
+  }
 }

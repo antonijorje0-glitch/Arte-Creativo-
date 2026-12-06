@@ -7,7 +7,7 @@
   <link rel="icon" type="image/webp" href="/assets/brand/logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --ink-950: #070709;
@@ -20,8 +20,8 @@
       --paper: #ffffff;
       --paper-soft: #f6f6f8;
       --line: rgba(17, 18, 22, 0.11);
-      --font-display: 'Syne', 'Segoe UI', sans-serif;
-      --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+      --font-display: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+      --font-body: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', Consolas, monospace;
     }
 
@@ -296,20 +296,44 @@
     }
 
     .cover-clients-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2.5mm;
     }
 
-    .cover-clients-tags span {
-      font-family: var(--font-display);
-      font-size: 8pt;
-      font-weight: 700;
-      padding: 4px 9px;
+    .pdf-client-tile {
+      height: 11.5mm;
       border-radius: 5px;
-      background: rgba(227, 6, 19, 0.16);
-      border: 1px solid rgba(227, 6, 19, 0.35);
-      color: #fff;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2mm 2.2mm;
+      overflow: hidden;
+    }
+
+    .pdf-client-tile.theme-red {
+      background: #e21f26;
+    }
+
+    .pdf-client-tile.theme-dark {
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .pdf-client-tile img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .pdf-client-tile span {
+      font-family: var(--font-display);
+      font-size: 7.5pt;
+      font-weight: 800;
+      color: var(--ink-950);
     }
 
     .cover-footer {
@@ -656,7 +680,15 @@
           <div class="cover-clients-box">
             <span class="cover-clients-label">EXPERIENCIA COMPROBADA CON MARCAS E INSTITUCIONES:</span>
             <div class="cover-clients-tags">
-              ${(company.clients || []).map((c) => `<span>${esc(c.name)}</span>`).join('')}
+              ${(company.clients || [])
+                .slice(0, 10)
+                .map((c) => {
+                  const th = ['light', 'red', 'dark'].includes(c.theme) ? c.theme : 'light';
+                  return `<div class="pdf-client-tile theme-${esc(th)}">${
+                    c.logo ? `<img src="${esc(c.logo)}" alt="${esc(c.name)}" />` : `<span>${esc(c.name)}</span>`
+                  }</div>`;
+                })
+                .join('')}
             </div>
           </div>
         </div>

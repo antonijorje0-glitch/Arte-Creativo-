@@ -26,9 +26,9 @@
   --whatsapp: #25d366;
   --whatsapp-dark: #1db954;
 
-  /* Tipografías */
-  --font-display: 'Syne', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+  /* Tipografía unificada de alto relieve editorial (Bricolage Grotesque con eje óptico dinámico) */
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', Consolas, monospace;
 
   /* Medidas y bordes */

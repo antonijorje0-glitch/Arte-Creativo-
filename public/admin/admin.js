@@ -380,6 +380,10 @@ document.getElementById('company-form')?.addEventListener('submit', async (e) =>
     return s;
   });
 
+  const prevClientsByName = new Map(
+    (co.clients || []).map((c) => [String(c.name || '').trim().toLowerCase(), c])
+  );
+
   const clients = document
     .getElementById('co-clients')
     .value.split('\n')
@@ -387,7 +391,13 @@ document.getElementById('company-form')?.addEventListener('submit', async (e) =>
     .filter(Boolean)
     .map((line) => {
       const [name, ...rest] = line.split('|');
-      return { name: (name || '').trim(), sector: rest.join('|').trim() || 'Cliente Corporativo' };
+      const cleanName = (name || '').trim();
+      const prev = prevClientsByName.get(cleanName.toLowerCase()) || {};
+      return {
+        ...prev,
+        name: cleanName,
+        sector: rest.join('|').trim() || prev.sector || 'Cliente Corporativo',
+      };
     });
 
   const localZones = document

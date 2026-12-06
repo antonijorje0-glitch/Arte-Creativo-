@@ -36,15 +36,76 @@
     ]
   },
   "clients": [
-    { "name": "PEPSI", "sector": "Toldos y Fachadas" },
-    { "name": "JOHNNIE WALKER", "sector": "Displays POP Retail" },
-    { "name": "GAMLP · LA PAZ", "sector": "Imagen Institucional" },
-    { "name": "LA PAZ LIMPIA · SIREMU", "sector": "Rotulación Urbana" },
-    { "name": "HBDERM", "sector": "Stands Corporativos" },
-    { "name": "FILLMED LABORATOIRES", "sector": "Congresos y Eventos" },
-    { "name": "URIAGE", "sector": "Exhibidores Iluminados" },
-    { "name": "ASTORIA", "sector": "Muebles POP en Serie" },
-    { "name": "UMO · L&M", "sector": "Escenarios Neón LED" }
+    {
+      "name": "Pepsi",
+      "sector": "Toldos y Fachadas",
+      "logo": "/assets/clientes/cliente-01-pepsi.webp",
+      "logoFallback": "/assets/clientes/cliente-01-pepsi.jpeg",
+      "theme": "light"
+    },
+    {
+      "name": "Paceña",
+      "sector": "Publicidad Visual",
+      "logo": "/assets/clientes/cliente-07-pacena.webp",
+      "logoFallback": "/assets/clientes/cliente-07-pacena.jpeg",
+      "theme": "red"
+    },
+    {
+      "name": "Johnnie Walker",
+      "sector": "Displays POP Retail",
+      "logo": "/assets/clientes/cliente-02-johnnie-walker.webp",
+      "logoFallback": "/assets/clientes/cliente-02-johnnie-walker.jpeg",
+      "theme": "light"
+    },
+    {
+      "name": "DELAPAZ",
+      "sector": "Imagen Institucional",
+      "logo": "/assets/clientes/cliente-08-delapaz.webp",
+      "logoFallback": "/assets/clientes/cliente-08-delapaz.jpeg",
+      "theme": "light"
+    },
+    {
+      "name": "GAMLP · La Paz",
+      "sector": "Señalética y Campañas",
+      "logo": "/assets/clientes/cliente-03-gamlp-lapaz.webp",
+      "logoFallback": "/assets/clientes/cliente-03-gamlp-lapaz.jpeg",
+      "theme": "light"
+    },
+    {
+      "name": "HBDERM",
+      "sector": "Stands Corporativos",
+      "logo": "/assets/clientes/cliente-05-hbderm.webp",
+      "logoFallback": "/assets/clientes/cliente-05-hbderm.jpeg",
+      "theme": "light"
+    },
+    {
+      "name": "Uriage",
+      "sector": "Exhibidores Iluminados",
+      "logo": "/assets/clientes/cliente-06-uriage.webp",
+      "logoFallback": "/assets/clientes/cliente-06-uriage.jpeg",
+      "theme": "light"
+    },
+    {
+      "name": "La Paz Limpia",
+      "sector": "Rotulación Urbana",
+      "logo": "/assets/clientes/cliente-04-lapaz-limpia.webp",
+      "logoFallback": "/assets/clientes/cliente-04-lapaz-limpia.jpeg",
+      "theme": "light"
+    },
+    {
+      "name": "UMO",
+      "sector": "Escenarios Neón LED",
+      "logo": "/assets/clientes/cliente-09-umo.webp",
+      "logoFallback": "/assets/clientes/cliente-09-umo.jpeg",
+      "theme": "dark"
+    },
+    {
+      "name": "L&M",
+      "sector": "Eventos y Activaciones",
+      "logo": "/assets/clientes/cliente-10-lm.webp",
+      "logoFallback": "/assets/clientes/cliente-10-lm.jpeg",
+      "theme": "light"
+    }
   ],
   "location": {
     "address": "La Paz, Bolivia · Taller y Atención Directa",

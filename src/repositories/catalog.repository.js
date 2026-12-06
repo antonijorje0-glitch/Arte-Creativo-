@@ -46,12 +46,22 @@ async function updateCompany(updates) {
   }
 
   if (Array.isArray(updates.clients)) {
+    const prevByName = new Map(
+      (current.clients || []).map((c) => [String(c.name || '').trim().toLowerCase(), c])
+    );
     current.clients = updates.clients
       .filter((c) => c && String(c.name || '').trim())
-      .map((c) => ({
-        name: String(c.name).trim().slice(0, 60),
-        sector: String(c.sector || '').trim().slice(0, 60),
-      }));
+      .map((c) => {
+        const cleanName = String(c.name).trim().slice(0, 60);
+        const existing = prevByName.get(cleanName.toLowerCase()) || {};
+        return {
+          name: cleanName,
+          sector: String(c.sector || existing.sector || '').trim().slice(0, 60),
+          logo: c.logo !== undefined ? String(c.logo).trim() : (existing.logo || ''),
+          logoFallback: c.logoFallback !== undefined ? String(c.logoFallback).trim() : (existing.logoFallback || ''),
+          theme: c.theme !== undefined ? String(c.theme).trim() : (existing.theme || 'light'),
+        };
+      });
   }
 
   if (Array.isArray(updates.socials)) {

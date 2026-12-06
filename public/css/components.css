@@ -125,15 +125,42 @@
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 3.4vw, 2.85rem);
+  font-variation-settings: 'opsz' 96;
+  font-size: clamp(2.15rem, 3.85vw, 3.25rem);
   font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  margin-bottom: 14px;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #f8f9fc;
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.82),
+    0 12px 30px rgba(0, 0, 0, 0.58);
+  margin-bottom: 16px;
 }
 
 .title-highlight {
+  display: inline-block;
+  position: relative;
   color: var(--brand-red-bright);
+  background: linear-gradient(180deg, #ff636d 0%, #ff202f 50%, #b5000b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter:
+    drop-shadow(0 2px 0 rgba(48, 0, 4, 0.92))
+    drop-shadow(0 8px 22px rgba(227, 6, 19, 0.46));
+}
+
+.title-highlight::after {
+  content: '';
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: 0.04em;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 34, 48, 0.85), rgba(255, 34, 48, 0.15));
+  pointer-events: none;
 }
 
 .hero-description {
@@ -1189,14 +1216,16 @@ input[type="range"] {
 
 
 /* ==========================================================================
-   8. FRANJA DE MARCAS E INSTITUCIONES ATENDIDAS
+   8. CARRUSEL INFINITO DE MARCAS E INSTITUCIONES ATENDIDAS
    ========================================================================== */
 .clients-strip {
-  background: #0b0c10;
+  position: relative;
+  background: linear-gradient(180deg, #090a0e 0%, #0e1016 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(227, 6, 19, 0.25);
-  padding-block: 34px;
+  border-bottom: 1px solid rgba(227, 6, 19, 0.3);
+  padding-block: 38px 42px;
   color: var(--paper-white);
+  overflow: hidden;
 }
 
 .clients-strip-head {
@@ -1205,53 +1234,171 @@ input[type="range"] {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .clients-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--brand-red-bright);
   font-weight: 600;
 }
 
+.clients-kicker::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-red-bright);
+  box-shadow: 0 0 10px var(--brand-red-bright);
+}
+
 .clients-caption {
-  font-size: 0.88rem;
-  color: var(--ink-400);
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.72);
 }
 
-.clients-grid {
+.clients-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 6px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.clients-marquee-track {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  width: max-content;
+  will-change: transform;
+  animation: clientsMarqueeScroll 34s linear infinite;
 }
 
-.client-badge-card {
-  flex: 1 1 160px;
-  padding: 12px 15px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+.clients-marquee-viewport:hover .clients-marquee-track,
+.clients-marquee-viewport:focus-within .clients-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes clientsMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.clients-marquee-group {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  padding-right: 18px;
+  flex-shrink: 0;
+}
+
+.client-logo-card {
+  width: 215px;
+  flex-shrink: 0;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  gap: 10px;
+  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.75);
+  transition: transform 0.28s var(--ease-out), border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
-.client-badge-card:hover {
-  border-color: rgba(227, 6, 19, 0.5);
-  transform: translateY(-2px);
+.client-logo-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(255, 34, 48, 0.58);
+  box-shadow: 0 20px 36px -16px rgba(227, 6, 19, 0.4);
+}
+
+.client-logo-stage {
+  width: 100%;
+  height: 92px;
+  border-radius: 12px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(7, 7, 9, 0.06);
+}
+
+.client-logo-stage.theme-red {
+  background: #e21f26;
+  padding: 6px 12px;
+}
+
+.client-logo-stage.theme-dark {
+  background: #000000;
+  padding: 8px 14px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.client-logo-stage picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.client-logo-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.client-logo-stage.theme-light img {
+  mix-blend-mode: multiply;
+}
+
+.client-logo-fallback {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink-950);
+  text-align: center;
+}
+
+.client-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-inline: 4px;
 }
 
 .client-name {
   font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 800;
+  font-size: 0.94rem;
+  font-weight: 700;
   color: var(--paper-white);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .client-sector {
   font-size: 0.63rem;
   color: var(--ink-400);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee-track {
+    animation-duration: 80s;
+  }
 }
 
 /* ==========================================================================

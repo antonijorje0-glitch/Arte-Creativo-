@@ -50,19 +50,37 @@ export function renderCompanyInfo(company) {
     el.textContent = company.whatsapp.display;
   });
 
-  // Franja de Clientes / Marcas e Instituciones
-  const clientsGrid = document.getElementById('clients-grid');
-  if (clientsGrid && Array.isArray(company.clients)) {
-    clientsGrid.innerHTML = company.clients
-      .map(
-        (c) => `
-        <div class="client-badge-card">
-          <strong class="client-name">${escapeHtml(c.name)}</strong>
-          <span class="client-sector mono-text">${escapeHtml(c.sector)}</span>
-        </div>
-      `
-      )
-      .join('');
+  // Carrusel infinito de Clientes / Marcas e Instituciones con logos WebP
+  const marqueeTrack = document.getElementById('clients-marquee-track');
+  if (marqueeTrack && Array.isArray(company.clients) && company.clients.length > 0) {
+    const buildClientCard = (c, isClone = false) => {
+      const theme = ['light', 'red', 'dark'].includes(c.theme) ? c.theme : 'light';
+      const webp = c.logo || '';
+      const fallback = c.logoFallback || webp;
+      const altText = isClone ? '' : `Logo de ${c.name}`;
+      const logoMarkup = webp
+        ? `<picture>
+             <source srcset="${escapeHtml(webp)}" type="image/webp" />
+             <img src="${escapeHtml(fallback)}" alt="${escapeHtml(altText)}" loading="lazy" decoding="async" />
+           </picture>`
+        : `<span class="client-logo-fallback">${escapeHtml(c.name)}</span>`;
+
+      return `
+        <article class="client-logo-card" ${isClone ? 'aria-hidden="true"' : ''}>
+          <div class="client-logo-stage theme-${escapeHtml(theme)}">
+            ${logoMarkup}
+          </div>
+          <div class="client-card-meta">
+            <strong class="client-name">${escapeHtml(c.name)}</strong>
+            <span class="client-sector mono-text">${escapeHtml(c.sector || '')}</span>
+          </div>
+        </article>
+      `;
+    };
+
+    const groupPrimary = `<div class="clients-marquee-group">${company.clients.map((c) => buildClientCard(c, false)).join('')}</div>`;
+    const groupClone = `<div class="clients-marquee-group" aria-hidden="true">${company.clients.map((c) => buildClientCard(c, true)).join('')}</div>`;
+    marqueeTrack.innerHTML = groupPrimary + groupClone;
   }
 
   // Ubicación y Cobertura
