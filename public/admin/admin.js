@@ -396,6 +396,13 @@ document.getElementById('company-form')?.addEventListener('submit', async (e) =>
     .map((z) => z.trim())
     .filter(Boolean);
 
+  const mapsUrlVal = document.getElementById('co-maps-url').value.trim();
+  let embedVal = document.getElementById('co-embed-query').value.trim();
+  const placeMatch = mapsUrlVal.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || mapsUrlVal.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+  if (placeMatch && (!embedVal || embedVal === 'La+Paz,Bolivia' || embedVal === 'La Paz, Bolivia')) {
+    embedVal = `${placeMatch[1]},${placeMatch[2]}`;
+  }
+
   await apiJson('/api/admin/company', {
     method: 'PUT',
     body: JSON.stringify({
@@ -408,8 +415,10 @@ document.getElementById('company-form')?.addEventListener('submit', async (e) =>
       location: {
         address: document.getElementById('co-address').value,
         reference: document.getElementById('co-reference').value,
-        googleMapsUrl: document.getElementById('co-maps-url').value,
-        embedQuery: document.getElementById('co-embed-query').value,
+        googleMapsUrl: mapsUrlVal,
+        directionsUrl: placeMatch ? `https://www.google.com/maps/dir/?api=1&destination=${placeMatch[1]},${placeMatch[2]}` : (co.location?.directionsUrl || mapsUrlVal),
+        embedQuery: embedVal,
+        embedZoom: placeMatch || /^-?\d+\.\d+\s*,\s*-?\d+\.\d+$/.test(embedVal) ? 17 : 14,
         localZones,
         nationalShipping: document.getElementById('co-national').value,
       },

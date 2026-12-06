@@ -47,13 +47,15 @@
     { "name": "UMO · L&M", "sector": "Escenarios Neón LED" }
   ],
   "location": {
-    "address": "La Paz, Bolivia (Taller y atención previa coordinación)",
-    "reference": "Instalación directa en local, ferias, supermercados y puntos de venta",
-    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=La+Paz+Bolivia",
-    "embedQuery": "La+Paz,Bolivia",
+    "address": "La Paz, Bolivia · Taller y Atención Directa",
+    "reference": "Ubicación GPS verificada (16°32'25.7\"S 68°03'56.8\"W) · Instalación en sitio y entregas",
+    "googleMapsUrl": "https://www.google.com/maps/place/16%C2%B032'25.7%22S+68%C2%B003'56.8%22W/@-16.5404782,-68.0683611,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-16.5404782!4d-68.0657862?hl=es&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=-16.5404782,-68.0657862",
+    "embedQuery": "-16.5404782,-68.0657862",
+    "embedZoom": 17,
     "localZones": [
-      "La Paz: Centro, Miraflores, Sopocachi y San Pedro",
-      "Zona Sur: Calacoto, Obrajes, Irpavi y Achumani",
+      "La Paz: Zona Sur (Calacoto, Los Pinos, Obrajes, Irpavi y Achumani)",
+      "Centro, Miraflores, Sopocachi y San Pedro",
       "El Alto, Viacha y zonas industriales"
     ],
     "nationalShipping": "Realizamos envíos seguros a los 9 departamentos de Bolivia (Santa Cruz, Cochabamba, Oruro, Potosí, Chuquisaca, Tarija, Beni y Pando) con embalaje reforzado."

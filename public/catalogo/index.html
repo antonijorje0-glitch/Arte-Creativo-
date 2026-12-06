@@ -720,10 +720,15 @@
 
           <div class="coverage-banner-pdf">
             <div>
-              <h4>Instalación Directa en Sitio</h4>
+              <h4>Taller e Instalación Directa</h4>
               <ul>
                 ${(company.location?.localZones || []).map((z) => `<li>${esc(z)}</li>`).join('')}
               </ul>
+              ${
+                company.location?.googleMapsUrl
+                  ? `<div style="margin-top:6px;font-size:7.6pt;"><a href="${esc(company.location.googleMapsUrl)}" style="color:#ff5a64;text-decoration:underline;">📍 Ver ubicación GPS del taller en Google Maps</a></div>`
+                  : ''
+              }
             </div>
             <div>
               <h4>Cobertura Nacional en Bolivia</h4>

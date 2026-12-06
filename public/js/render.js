@@ -25,6 +25,14 @@ const SOCIAL_ICONS = {
   facebook: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
 };
 
+function extractCoordsFromMapsUrl(url = '') {
+  const placeMatch = String(url).match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+  if (placeMatch) return `${placeMatch[1]},${placeMatch[2]}`;
+  const atMatch = String(url).match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+  if (atMatch) return `${atMatch[1]},${atMatch[2]}`;
+  return null;
+}
+
 export function renderCompanyInfo(company) {
   if (!company) return;
 
@@ -69,9 +77,19 @@ export function renderCompanyInfo(company) {
     const schedLocEl = document.getElementById('loc-schedule');
     if (schedLocEl) schedLocEl.textContent = company.schedule || '';
 
+    const extractedCoords = extractCoordsFromMapsUrl(loc.googleMapsUrl);
+
     const mapsBtn = document.getElementById('loc-maps-btn');
-    if (mapsBtn && loc.googleMapsUrl) {
-      mapsBtn.setAttribute('href', loc.googleMapsUrl);
+    if (mapsBtn) {
+      const dirHref = extractedCoords
+        ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(extractedCoords)}`
+        : loc.directionsUrl || loc.googleMapsUrl;
+      if (dirHref) mapsBtn.setAttribute('href', dirHref);
+    }
+
+    const pinLink = document.getElementById('loc-pin-link');
+    if (pinLink && loc.googleMapsUrl) {
+      pinLink.setAttribute('href', loc.googleMapsUrl);
     }
 
     const zonesList = document.getElementById('loc-zones-list');
@@ -86,8 +104,11 @@ export function renderCompanyInfo(company) {
 
     const mapIframe = document.getElementById('loc-map-iframe');
     if (mapIframe) {
-      const q = encodeURIComponent(loc.embedQuery || 'La Paz, Bolivia');
-      mapIframe.src = `https://maps.google.com/maps?q=${q}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+      const rawQuery = loc.embedQuery || extractedCoords || 'La Paz, Bolivia';
+      const isCoord = /^-?\d+\.\d+\s*,\s*-?\d+\.\d+$/.test(String(rawQuery).trim());
+      const zoom = Number(loc.embedZoom) || (isCoord ? 17 : 14);
+      const q = encodeURIComponent(String(rawQuery).trim());
+      mapIframe.src = `https://maps.google.com/maps?q=${q}&hl=es&z=${zoom}&output=embed`;
     }
   }
 

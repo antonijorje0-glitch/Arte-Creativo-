@@ -33,11 +33,13 @@ async function generateCatalogPdf(serverPort = env.PORT) {
 
   return new Promise((resolve) => {
     const args = [
-      '--headless',
+      '--headless=new',
       '--disable-gpu',
       '--no-first-run',
       '--no-default-browser-check',
       '--disable-extensions',
+      '--disable-background-networking',
+      '--disable-sync',
       '--no-pdf-header-footer',
       `--user-data-dir=${tempProfile}`,
       `--print-to-pdf=${tempPdfPath}`,
@@ -49,7 +51,7 @@ async function generateCatalogPdf(serverPort = env.PORT) {
     const timeout = setTimeout(() => {
       try { proc.kill(); } catch {}
       resolve({ generated: false, reason: 'Tiempo de espera agotado al generar PDF' });
-    }, 20000);
+    }, 50000);
 
     proc.on('exit', async () => {
       clearTimeout(timeout);
