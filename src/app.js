@@ -21,6 +21,8 @@ const MIME_TYPES = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.pdf': 'application/pdf',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
   '.ico': 'image/x-icon',
 };
 
@@ -39,7 +41,7 @@ function getLocalIPv4() {
 function sendFileStream(req, res, filePath) {
   const ext = path.extname(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-  const cacheControl = ext === '.html' || ext === '.pdf' ? 'no-cache' : 'public, max-age=3600';
+  const cacheControl = ['.html', '.pdf', '.xml', '.txt'].includes(ext) ? 'no-cache' : 'public, max-age=3600';
 
   const headers = {
     'Content-Type': contentType,
